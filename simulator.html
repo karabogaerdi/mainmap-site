@@ -85,12 +85,13 @@
     </section>
 
     <div class="cols">
-      <section class="panel" aria-label="Montaj değerleri"><div class="valhead"><h2>Montaj değerleri</h2><div class="theme unit" role="radiogroup" aria-label="Birim"><button type="button" data-unit-set="um" role="radio">µm</button><button type="button" data-unit-set="mm" role="radio">mm</button><button type="button" data-unit-set="in" role="radio">in</button></div></div><table class="vals"><tbody id="vals"></tbody></table></section>
+      <section class="panel" aria-label="Montaj değerleri"><div class="valhead"><h2>Montaj değerleri</h2><button type="button" id="pdfBtn" class="pdfbtn" disabled>PDF olarak kaydet</button><div class="theme unit" role="radiogroup" aria-label="Birim"><button type="button" data-unit-set="um" role="radio">µm</button><button type="button" data-unit-set="mm" role="radio">mm</button><button type="button" data-unit-set="in" role="radio">in</button></div></div><table class="vals"><tbody id="vals"></tbody></table></section>
       <section class="panel" aria-label="Adımlar"><h2>Adımlar</h2><ol class="steps" id="stepList"></ol></section>
     </div>
     <section class="panel" id="warnBox" aria-label="Uyarılar" hidden><h2>Dikkat</h2><ul id="warn"></ul></section>
   </main>
 </div>
+<div id="report" aria-hidden="true"></div>
 
 <footer class="site-foot3">
   <div class="in">

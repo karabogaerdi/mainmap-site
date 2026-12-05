@@ -147,3 +147,61 @@
 @media (max-width: 560px) { .sim .stepbar .nav { grid-column: 1; } }
 @media (max-width: 980px) { .sim .wrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .sim .stepbar { grid-template-columns: minmax(0, 1fr); } .sim .stepbar .nav { grid-column: 1; } }
+
+/* Report */
+.sim .pdfbtn { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 8px; font: 600 13px var(--font-body); color: var(--accent); background: var(--panel); border: 1px solid var(--accent); }
+.sim .pdfbtn:hover:not(:disabled) { background: var(--accent-soft); }
+.sim .valhead .theme.unit { margin-left: 0; }
+#report { display: none; }
+@page { size: A4; margin: 0 0 12mm 0; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt "IBM Plex Sans", Arial, sans-serif; color: #5e6872; margin-right: 14mm; } }
+@media print {
+  body.has-report > :not(#report) { display: none !important; }
+  html, html body, html body.has-report { background: #fff !important; }
+  :root, :root[data-theme] { --bg: #ffffff !important; }
+  body.has-report #report { display: block; }
+  #report { --ink: #1d2329; --muted: #5e6872; --accent: #3e3a8c; --line: #dde1e5; --panel: #ffffff; --bg: #ffffff; --steel: #8a9894; --steel-light: #dfe5e3; --shaft: #b9c3c0; --housing: #eef0ee; --sleeve: #e3e8d8; --oil: #2f7fbf; --heat: #c2410c; --bad: #b3261e; --warn: #9a6200;
+    color: #1d2329; font: 10pt/1.45 "IBM Plex Sans", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #report .r-page { width: 100%; border-collapse: collapse; }
+  #report .r-page > thead td, #report .r-page > tfoot td, #report .r-page > tbody > tr > td { padding: 0; }
+  #report .r-band { background: #0f1114; color: #fff; padding: 6mm 14mm; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6mm; }
+  #report .r-brand { display: flex; align-items: center; gap: 4mm; }
+  #report .r-brand b, #report .r-meta b { display: block; font: 700 14pt/1.1 "IBM Plex Sans Condensed", sans-serif; }
+  #report .r-brand b span { font-weight: 500; color: #b8bcc4; }
+  #report .r-meta { text-align: right; }
+  #report .r-meta b { font-size: 11.5pt; font-weight: 600; }
+  #report small { display: block; font-size: 8.5pt; color: #b8bcc4; margin-top: 1mm; font-variant-numeric: tabular-nums; }
+  #report .r-page > tbody > tr > td { padding: 0 14mm; }
+  #report .r-title small { color: #5e6872; font-size: 9pt; }
+  #report .r-title h1 { margin: 1mm 0 5mm; font: 600 21pt/1.1 "IBM Plex Mono", monospace; }
+  #report .r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  #report .r-sec { margin: 0 0 5mm; }
+  #report .r-fig, #report .r-sign, #report .r-two { break-inside: avoid; }
+  #report .r-sec h2 { display: flex; gap: 3mm; align-items: baseline; margin: 0 0 2mm; padding-bottom: 1.2mm; border-bottom: 1.2pt solid #1d2329; font: 600 11pt "IBM Plex Sans Condensed", sans-serif; break-after: avoid; }
+  #report .r-sec h2 span { color: #3e3a8c; }
+  #report table.r-kv, #report table.r-vals, #report table.r-rec { width: 100%; border-collapse: collapse; }
+  #report .r-kv th, #report .r-vals th { text-align: left; font-weight: 400; color: #5e6872; width: 44%; padding: 1.4mm 3mm 1.4mm 0; border-bottom: 0.75pt solid #dde1e5; vertical-align: top; }
+  #report .r-kv td, #report .r-vals td { font-weight: 600; padding: 1.4mm 0; border-bottom: 0.75pt solid #dde1e5; vertical-align: top; font-variant-numeric: tabular-nums; }
+  #report .r-vals th { width: 36%; }
+  #report .r-vals .nt { display: block; font-weight: 400; font-size: 8.5pt; color: #5e6872; margin-top: 0.5mm; }
+  #report .r-vals td.srccell { font-weight: 500; }
+  #report .r-vals tr { break-inside: avoid; }
+  #report .r-mut { color: #5e6872; font-weight: 400; }
+  #report .r-kv .nt { display: block; font-weight: 400; font-size: 8.5pt; color: #5e6872; margin-top: 0.5mm; }
+  #report .q { white-space: nowrap; font-weight: 600; }
+  #report .r-fig { margin: 0; background: #f4f6f7; border-radius: 1.5mm; padding: 2mm 4mm; }
+  #report .r-fig svg { display: block; width: 100%; height: auto; max-height: 72mm; }
+  #report .r-fig svg text { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+  #report ol.r-steps, #report ul.r-tools, #report ul.r-warn { list-style: none; margin: 0; padding: 0; }
+  #report .r-steps li { display: grid; grid-template-columns: 7mm 1fr; padding: 2mm 0; border-bottom: 0.75pt solid #dde1e5; break-inside: avoid; }
+  #report .r-n { font: 600 10.5pt "IBM Plex Sans Condensed", sans-serif; color: #3e3a8c; }
+  #report .r-steps p { margin: 0.6mm 0 0; }
+  #report .r-tools li, #report .r-warn li { padding: 1.3mm 0; border-bottom: 0.75pt solid #dde1e5; }
+  #report .r-rec th { text-align: left; font-weight: 400; color: #5e6872; background: #f4f6f7; width: 42%; padding: 2.4mm 3mm; border: 0.75pt solid #c9ced3; }
+  #report .r-rec td { border: 0.75pt solid #c9ced3; }
+  #report .r-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 14mm; }
+  #report .r-sign div { border-top: 0.75pt solid #1d2329; padding-top: 1.2mm; font-size: 8.5pt; color: #5e6872; }
+  #report .r-foot { margin: 4mm 14mm 0; padding-top: 2mm; border-top: 0.75pt solid #c9ced3; font-size: 7.5pt; color: #5e6872; max-width: 140mm; }
+  #report svg .part { stroke: #1d2329; stroke-width: 1.1; }
+  #report svg .hl { stroke: #3e3a8c; stroke-width: 2.6; }
+  #report svg .lbl { fill: #5e6872; } #report svg .lbl-ink { fill: #1d2329; } #report svg .lbl-acc { fill: #3e3a8c; }
+}

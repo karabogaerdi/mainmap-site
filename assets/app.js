@@ -192,6 +192,7 @@
     $("tools").innerHTML = S.plan.tools.map(function (t) { return "<li>" + _t(t) + "</li>"; }).join("");
     $("stepList").innerHTML = S.plan.steps.map(function (s, i) { return '<li><button type="button" class="sl" data-s="' + i + '"><span class="sn">' + (i + 1) + "</span>" + UC(s.t) + "</button></li>"; }).join("");
     S.cur = {};
+    $("pdfBtn").disabled = false;
     go(S.step, true);
   }
 
@@ -342,6 +343,57 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".searchbox")) $("results").hidden = true; });
   $("prev").addEventListener("click", function () { stopPlay(); go(S.step - 1); });
   $("next").addEventListener("click", function () { stopPlay(); go(S.step + 1); });
+
+  function reportHtml() {
+    var it = S.it, md = M.list[S.mid], now = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var no = "MR-" + String(now.getFullYear()).slice(2) + pad(now.getMonth() + 1) + pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes());
+    var date = now.toLocaleDateString(window.I18N ? window.I18N.loc() : "tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    var row = function (k, v) { return "<tr><th>" + k + "</th><td>" + v + "</td></tr>"; };
+    var sec = function (n, t, body) { return '<section class="r-sec"><h2><span>' + n + "</span>" + t + "</h2>" + body + "</section>"; };
+    var dims = [it.d, it.D, it.B].filter(Boolean).map(function (x) { return f(x, x % 1 ? 2 : 0); }).join(" × ");
+    var bore = it.k30 ? _t("Konik 1:30 (K30)") : it.k12 ? _t("Konik 1:12 (K)") : _t("Silindirik");
+    var prod = row(_t("Rulman tanımı"), esc(it.code)) + row(_t("Tip"), esc(_t(C.classTr(it.cls)))) +
+      row(_t("Marka"), it.brand === "skf" ? "SKF" : "Schaeffler (FAG, INA)") +
+      (dims ? row(_t("Ölçüler") + (it.fam === "thrust" ? " d × D × H" : " d × D × B"), UC(dims + " mm")) : "") +
+      row(_t("Delik"), bore) + row(_t("İç boşluk"), it.p.clearance === "N" ? _t("Normal (CN)") : esc(it.p.clearance));
+    var site = row(_t("Montaj türü"), _t(md.name) + '<span class="nt">' + _t(md.sub) + "</span>");
+    Array.prototype.forEach.call(document.querySelectorAll("#opts label.f"), function (l) {
+      var c = l.querySelector("select, input"); if (!c) return;
+      var k = (l.firstChild && l.firstChild.nodeType === 3 ? l.firstChild.textContent : "").trim();
+      var v = c.tagName === "SELECT" ? (c.options[c.selectedIndex] ? c.options[c.selectedIndex].text : "") : c.value;
+      site += row(esc(k), v ? esc(v.replace(/\s{2,}/g, " ")) : '<span class="r-mut">' + _t("girilmedi") + "</span>");
+    });
+    var keep = S.step, last = S.plan.steps.length - 1;
+    go(last, true); var svg = $("stage").outerHTML; go(keep, true);
+    var steps = S.plan.steps.map(function (st, i) { return '<li><span class="r-n">' + (i + 1) + '.</span><div><b>' + esc(UC(st.t)) + "</b><p>" + QF(esc(UC(st.d))) + "</p></div></li>"; }).join("");
+    var tools = S.plan.tools.map(function (t) { return "<li>" + _t(t) + "</li>"; }).join("");
+    var warn = S.plan.warn.length ? sec("!", _t("Dikkat"), '<ul class="r-warn">' + S.plan.warn.map(function (w) { return "<li>" + QF(UC(w)) + "</li>"; }).join("") + "</ul>") : "";
+    var rec = [_t("Makine / ekipman no"), _t("Pozisyon"), _t("Ölçülen montaj öncesi boşluk"), _t("Ölçülen montaj sonrası boşluk"), _t("Montajı yapan"), _t("Tarih")].map(function (k) { return "<tr><th>" + k + "</th><td></td></tr>"; }).join("");
+    var mark = '<svg viewBox="9 9 102 82" width="40" height="32" aria-hidden="true"><polygon points="12,88 12,12 29,12 60,49 91,12 108,12 108,88 91,88 91,41 60,77 29,41 29,88" fill="none" stroke="#fff" stroke-width="6"/></svg>';
+    var head = '<div class="r-band"><div class="r-brand">' + mark + '<div><b>MainMap <span>' + _t("Rulman Montaj Simülatörü") + "</span></b><small>MainMap Solutions</small></div></div>" +
+      '<div class="r-meta"><b>' + _t("Montaj Raporu") + "</b><small>" + no + " &#160; " + date + "</small></div></div>";
+    var foot = '<div class="r-foot">' + _t("Değerler yalnız üreticinin yayınlarından alınmıştır ve yol gösterici niteliktedir. Montajdan önce üreticinin güncel belgelerini kontrol edin.") + "</div>";
+    var body = '<div class="r-title"><small>' + _t(md.name) + ", " + (it.brand === "skf" ? "SKF" : "Schaeffler") + "</small><h1>" + esc(it.code) + "</h1></div>" +
+      '<div class="r-two">' + sec("1", _t("Ürün"), '<table class="r-kv">' + prod + "</table>") + sec("2", _t("Saha koşulları"), '<table class="r-kv">' + site + "</table>") + "</div>" +
+      sec("3", _t("Montaj değerleri"), '<table class="r-vals">' + $("vals").innerHTML + "</table>") +
+      sec("4", _t("Montaj şeması"), '<figure class="r-fig">' + svg + "</figure>") +
+      sec("5", _t("Montaj adımları"), '<ol class="r-steps">' + steps + "</ol>") + warn +
+      sec("6", _t("Gerekli takımlar"), '<ul class="r-tools">' + tools + "</ul>") +
+      sec("7", _t("Montaj kaydı"), '<table class="r-rec">' + rec + '</table><div class="r-sign"><div>' + _t("Montajı yapan, imza") + "</div><div>" + _t("Kontrol eden, imza") + "</div></div>");
+    return { title: it.code + " " + no, html: '<table class="r-page"><thead><tr><td>' + head + "</td></tr></thead><tfoot><tr><td>" + foot + "</td></tr></tfoot><tbody><tr><td>" + body + "</td></tr></tbody></table>" };
+  }
+  function printReport() {
+    if (!S.plan) return;
+    var r = reportHtml(), cap = window.Capacitor;
+    $("report").innerHTML = r.html;
+    document.body.classList.add("has-report");
+    var old = document.title; document.title = r.title;
+    var restore = function () { document.title = old; };
+    var plug = cap && cap.isNativePlatform && cap.isNativePlatform() && (cap.registerPlugin ? cap.registerPlugin("Yazdir") : cap.Plugins && cap.Plugins.Yazdir);
+    if (plug) plug.yazdir({ ad: r.title }).then(restore, function () { window.print(); restore(); });
+    else { window.print(); setTimeout(restore, 500); }
+  }
+  $("pdfBtn").addEventListener("click", printReport);
   $("stepList").addEventListener("click", function (e) { var b = e.target.closest(".sl"); if (b) { stopPlay(); go(+b.dataset.s); } });
   $("play").addEventListener("click", function () {
     if (S.play) { stopPlay(); return; }
