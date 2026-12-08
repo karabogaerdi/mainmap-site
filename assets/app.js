@@ -6,6 +6,9 @@
   var API = "https://mainmap-api.kkarabogaerdi.workers.dev";
   var brand = "fag", CACHE = {}, SCACHE = {};
   try { if (localStorage.getItem("marka") === "skf") brand = "skf"; } catch (e) {}
+  var bq = /[?&]brand=(fag|skf)\b/.exec(location.search);
+  if (bq) brand = bq[1];
+  var TOPIC = {"tr": {"konik": "/bilgi-merkezi/montaj-bilgileri/konik-delikli-rulmanlar/", "bosluk": "/bilgi-merkezi/montaj-bilgileri/radyal-bosluk-azalmasi/", "eksenel": "/bilgi-merkezi/montaj-bilgileri/eksenel-surme-yolu/", "aci": "/bilgi-merkezi/montaj-bilgileri/somun-sikma-acisi/", "driveup": "/bilgi-merkezi/montaj-bilgileri/skf-drive-up-yontemi/", "yag": "/bilgi-merkezi/montaj-bilgileri/yag-enjeksiyonu-yontemi/", "isitma": "/bilgi-merkezi/montaj-bilgileri/isitarak-montaj/", "somun": "/bilgi-merkezi/montaj-bilgileri/hidrolik-somunlar/", "manson": "/bilgi-merkezi/montaj-bilgileri/germe-ve-cekme-mansonlari/", "pompa": "/bilgi-merkezi/montaj-bilgileri/pompalar-enjektorler-ve-manometreler/"}, "en": {"konik": "/en/knowledge-centre/mounting-guide/tapered-bore-bearings/", "bosluk": "/en/knowledge-centre/mounting-guide/clearance-reduction/", "eksenel": "/en/knowledge-centre/mounting-guide/axial-drive-up/", "aci": "/en/knowledge-centre/mounting-guide/lock-nut-tightening-angle/", "driveup": "/en/knowledge-centre/mounting-guide/skf-drive-up-method/", "yag": "/en/knowledge-centre/mounting-guide/oil-injection-method/", "isitma": "/en/knowledge-centre/mounting-guide/heat-mounting/", "somun": "/en/knowledge-centre/mounting-guide/hydraulic-nuts/", "manson": "/en/knowledge-centre/mounting-guide/adapter-and-withdrawal-sleeves/", "pompa": "/en/knowledge-centre/mounting-guide/pumps-injectors-and-pressure-gauges/"}, "de": {"konik": "/de/wissen/montagehinweise/lager-mit-kegeliger-bohrung/", "bosluk": "/de/wissen/montagehinweise/lagerluftverminderung/", "eksenel": "/de/wissen/montagehinweise/axialer-verschiebeweg/", "aci": "/de/wissen/montagehinweise/anziehwinkel-der-mutter/", "driveup": "/de/wissen/montagehinweise/skf-drive-up-verfahren/", "yag": "/de/wissen/montagehinweise/druckoelverfahren/", "isitma": "/de/wissen/montagehinweise/warmmontage/", "somun": "/de/wissen/montagehinweise/hydraulikmuttern/", "manson": "/de/wissen/montagehinweise/spann-und-abziehhuelsen/", "pompa": "/de/wissen/montagehinweise/pumpen-injektoren-und-manometer/"}};
   var C = BR[brand].C, M = BR[brand].M, RD = window.RENDER, f = M.fmt;
   var $ = function (id) { return document.getElementById(id); };
   var UC = function (t) { return window.UNITS ? window.UNITS.conv(t) : t; };
@@ -83,7 +86,7 @@
     $("results").hidden = true;
     S.it = itemFrom(i);
     $("q").value = S.it.code;
-    try { history.replaceState(null, "", "#" + brand + "-p-" + i); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + "?brand=" + brand + "&bearing=" + encodeURIComponent(S.it.code).replace(/%20/g, "+")); } catch (e) {}
     var ms = M.methodsFor(S.it);
     S.mid = (ms.filter(function (m) { return m.rec; })[0] || ms[0] || {}).id;
     renderItem(); renderMethods(); buildPlan();
@@ -150,7 +153,7 @@
       return lab + '<select id="o_' + o.id + '">' + o.options.map(function (v) { return '<option value="' + esc(v) + '"' + (v === S.opt[o.id] ? " selected" : "") + ">" + esc(_t(v)) + "</option>"; }).join("") + "</select></label>";
     }).join("") : _t('<p class="muted small">Bu yöntem için ek saha koşulu yok.</p>');
     var tp = topicFor();
-    if (tp) { var lg = window.I18N.lang(); $("opts").innerHTML += '<a class="infolink" href="bilgi' + (lg === "tr" ? "" : "-" + lg) + ".html#" + tp + '">' + _t("Bu yöntem hakkında bilgi") + "</a>"; }
+    if (tp && TOPIC[window.I18N.lang()][tp]) { $("opts").innerHTML += '<a class="infolink" href="' + TOPIC[window.I18N.lang()][tp] + '">' + _t("Bu yöntem hakkında bilgi") + "</a>"; }
     function sizeFor(v) { return /^[A-Z]/.test(v) ? (S.it.D || S.it.d * 1.8) : (S.mid === "adapter" ? C.sleeveBore(S.it.d) : S.it.d); }
     function devText(v) { var r = window.TBL.iso(v, sizeFor(v)); if (!r) return ""; var g = function (x) { return (x > 0 ? "+" : "") + f(x, x % 1 ? 1 : 0); }; return UC("(" + g(r.hi) + " / " + g(r.lo) + " µm)"); }
     function fitHint(id) {
@@ -409,7 +412,7 @@
   }
 
   var QS = null, QTRIED = false, QFALL = null;
-  try { var qm = /[?&]q=([^&]*)/.exec(location.search); if (qm) QS = decodeURIComponent(qm[1].replace(/\+/g, " ")).trim() || null; } catch (e) {}
+  try { var qm = /[?&](?:bearing|q)=([^&]*)/.exec(location.search); if (qm) QS = decodeURIComponent(qm[1].replace(/\+/g, " ")).trim() || null; } catch (e) {}
   function load(b, keepCode) {
     brand = b; C = BR[b].C; M = BR[b].M; f = M.fmt;
     try { localStorage.setItem("marka", b); } catch (e) {}
@@ -530,6 +533,6 @@
   if (cap && cap.isNativePlatform && cap.isNativePlatform()) return;
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
   });
 })();

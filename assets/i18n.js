@@ -12,6 +12,8 @@ window.__I18N_DICT = {"en":{"Isıtarak montaj":"Heat mounting","Endüktif ısıt
   }
   var m = /[?&]lang=(tr|en|de)\b/.exec(location.search);
   if (m) { lang = m[1]; try { localStorage.setItem("dil", lang); } catch (e) {} }
+  var forced = document.documentElement.getAttribute("data-lang");
+  if (LANGS.indexOf(forced) >= 0) { lang = forced; try { localStorage.setItem("dil", lang); } catch (e) {} }
   function t(s) {
     if (lang === "tr" || s == null) return s;
     var d = D[lang], r = d && d[s];
@@ -47,13 +49,15 @@ window.__I18N_DICT = {"en":{"Isıtarak montaj":"Heat mounting","Endüktif ısıt
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang-set]"), function (b) {
       b.setAttribute("aria-checked", b.getAttribute("data-lang-set") === lang ? "true" : "false");
     });
-    Array.prototype.forEach.call(document.querySelectorAll("a[data-page]"), function (a) {
-      var p = a.getAttribute("data-page");
-      a.setAttribute("href", p + (lang === "tr" ? "" : "-" + lang) + ".html");
-    });
   }
   function set(l) {
     if (LANGS.indexOf(l) < 0 || l === lang) return;
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+    if (alt) {
+      try { localStorage.setItem("dil", l); } catch (e) {}
+      location.href = alt.getAttribute("href").replace(/^https?:\/\/[^/]+/, "") + location.search;
+      return;
+    }
     lang = l;
     try { localStorage.setItem("dil", l); } catch (e) {}
     applyStatic();

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rulman Montaj Simülatörü · MainMap Solutions</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="theme-color" content="#3e3a8c">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rulman Montaj">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/sim.css">
+<script>
+  try { var t = localStorage.getItem("tema"); if (t === "dark" || t === "fag" || t === "skf") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<link rel="canonical" href="https://mainmapsolutions.com/de/produkte/waelzlager-montagesimulator/">
+<link rel="alternate" hreflang="tr" href="https://mainmapsolutions.com/urunler/rulman-montaj-simulatoru/">
+<link rel="alternate" hreflang="en" href="https://mainmapsolutions.com/en/products/bearing-mounting-simulator/">
+<link rel="alternate" hreflang="de" href="https://mainmapsolutions.com/de/produkte/waelzlager-montagesimulator/">
+<link rel="alternate" hreflang="x-default" href="https://mainmapsolutions.com/urunler/rulman-montaj-simulatoru/">
+</head>
+<body class="sim">
+<header class="site-head">
+  <div class="in">
+    <a class="mark" href="/de/" aria-label="MainMap Solutions ana sayfa"><svg class="mm" viewBox="9 9 102 82" aria-hidden="true" focusable="false"><polygon points="12,88 12,12 29,12 60,49 91,12 108,12 108,88 91,88 91,41 60,77 29,41 29,88" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><span class="wordmark">MainMap <span>Solutions</span></span></a>
+    <nav class="mainnav" aria-label="Ana menü">
+      <a href="/de/#urunler">Ürünler</a>
+      <a href="/de/#hakkimizda">Hakkımızda</a>
+      <a href="/de/wissen/montagehinweise/">Montaj bilgileri</a>
+      <a href="/de/wissen/quellen/">Kaynaklar</a>
+    </nav>
+    <div class="headr">
+      <div class="langsw" role="radiogroup" aria-label="Dil"><button type="button" data-lang-set="tr" role="radio" lang="tr">TR</button><button type="button" data-lang-set="en" role="radio" lang="en">EN</button><button type="button" data-lang-set="de" role="radio" lang="de">DE</button></div>
+      <a class="hbtn" href="/de/produkte/waelzlager-montagesimulator/" aria-current="page">Simülatörü açın <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</header><section class="top simbar" aria-label="Rulman seçimi">
+  <div class="in">
+    <div class="brand">
+      <h1>Rulman Montaj Simülatörü</h1>
+      <p><span class="brandname" data-show="fag">FAG ve INA rulmanları</span><span class="brandname" data-show="skf">SKF rulmanları</span> · <span id="count">21.173</span> ürün tanımı</p>
+      <div class="theme" role="radiogroup" aria-label="Görünüm">
+        <button type="button" data-theme-set="light" role="radio">Açık</button>
+        <button type="button" data-theme-set="dark" role="radio">Koyu</button>
+        <button type="button" data-theme-set="fag" role="radio">Yeşil</button>
+        <button type="button" data-theme-set="skf" role="radio">Mavi</button>
+      </div>
+    </div>
+    <div class="searchbox" role="search">
+      <div class="brandsw" role="radiogroup" aria-label="Üretici">
+        <button type="button" data-brand-set="fag" role="radio">Schaeffler</button>
+        <button type="button" data-brand-set="skf" role="radio">SKF</button>
+      </div>
+      <label for="q">Rulman tanımı</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="ör. 22313-E1-XL-K-C3, 6205-2RSR, 1213-K-TVH-C3" aria-controls="results" aria-autocomplete="list">
+      <div id="results" role="listbox" hidden></div>
+      <div class="examples">Örnekler: <span id="exList"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <aside class="side">
+    <section class="panel" aria-label="Seçilen ürün"><h2>Ürün</h2><div id="item"></div></section>
+    <section class="panel" aria-label="Montaj türü"><h2>Montaj türü</h2><div id="methods"></div></section>
+    <section class="panel" aria-label="Saha koşulları"><h2>Saha koşulları</h2><div id="opts"></div></section>
+    <section class="panel" aria-label="Gerekli takımlar"><h2>Gerekli takımlar</h2><ul class="tools" id="tools"></ul></section>
+  </aside>
+
+  <main class="main">
+    <section class="panel" aria-label="Simülasyon">
+      <div class="simhead"><h2>Simülasyon</h2><div class="viewsw" role="radiogroup" aria-label="Simülasyon görünümü"><button type="button" data-view="2d" role="radio">2D</button><button type="button" data-view="3d" role="radio">3D</button></div><span id="methTitle"></span></div>
+      <div class="stagebox"><svg id="stage" viewBox="0 0 760 380" role="img" aria-label="Montajın şematik yarım kesiti"></svg><div id="stage3d" hidden aria-label="Montajın üç boyutlu kesit görünümü"></div><p id="hint3d" class="muted small" hidden><span class="hint-mouse">Sürükleyerek döndürün, tekerlekle yakınlaştırın, sağ tuşla kaydırın. Ön üst çeyreği kesik gösterilmiştir.</span><span class="hint-touch">Tek parmakla sürükleyerek döndürün, iki parmakla yakınlaştırın ve kaydırın. Ön üst çeyreği kesik gösterilmiştir.</span></p></div>
+      <div class="stepbar">
+        <span id="stepNo">1 / 1</span>
+        <div><h3 id="stepTitle">Yükleniyor</h3><p id="stepText"></p></div>
+        <div class="nav">
+          <button type="button" id="prev">Önceki</button>
+          <button type="button" id="next" class="primary">Sonraki adım</button>
+          <button type="button" id="play">Otomatik oynat</button>
+        </div>
+      </div>
+      <div id="live" hidden></div>
+    </section>
+
+    <div class="cols">
+      <section class="panel" aria-label="Montaj değerleri"><div class="valhead"><h2>Montaj değerleri</h2><button type="button" id="pdfBtn" class="pdfbtn" disabled>PDF olarak kaydet</button><div class="theme unit" role="radiogroup" aria-label="Birim"><button type="button" data-unit-set="um" role="radio">µm</button><button type="button" data-unit-set="mm" role="radio">mm</button><button type="button" data-unit-set="in" role="radio">in</button></div></div><table class="vals"><tbody id="vals"></tbody></table></section>
+      <section class="panel" aria-label="Adımlar"><h2>Adımlar</h2><ol class="steps" id="stepList"></ol></section>
+    </div>
+    <section class="panel" id="warnBox" aria-label="Uyarılar" hidden><h2>Dikkat</h2><ul id="warn"></ul></section>
+  </main>
+</div>
+<div id="report" aria-hidden="true"></div>
+
+<footer class="site-foot3">
+  <div class="in">
+    <div class="fbrand">
+      <a class="mark" href="/de/" aria-label="MainMap Solutions ana sayfa"><svg class="mm" viewBox="9 9 102 82" aria-hidden="true" focusable="false"><polygon points="12,88 12,12 29,12 60,49 91,12 108,12 108,88 91,88 91,41 60,77 29,41 29,88" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><span class="wordmark">MainMap <span>Solutions</span></span></a>
+      <p>MainMap Solutions, bakım ve onarım ekipleri için üretici kaynaklı veriye dayanan dijital çözümler geliştirir.</p>
+    </div>
+    <nav aria-label="Ürünler"><h2>Ürünler</h2><a href="/de/produkte/waelzlager-montagesimulator/">Rulman Montaj Simülatörü</a><a href="/de/#atlas">MainMap Atlas</a></nav>
+    <nav aria-label="Site"><h2>Site</h2><a href="/de/">Ana sayfa</a><a href="/de/#hakkimizda">Hakkımızda</a><a href="/de/wissen/montagehinweise/">Montaj bilgileri</a><a href="/de/wissen/quellen/">Kaynaklar</a></nav>
+    <nav aria-label="Yasal"><h2>Yasal</h2><a href="/de/rechtliches/impressum/">Künye</a><a href="/de/rechtliches/datenschutz/">Gizlilik politikası</a><a href="/de/rechtliches/nutzungsbedingungen/">Kullanım koşulları</a><a href="/de/rechtliches/cookie-richtlinie/">Çerez politikası</a></nav>
+    <p class="fine">© 2026 MainMap Solutions. Değerler yalnız üreticilerin yayınlarından alınmıştır ve yol gösterici niteliktedir. Schaeffler, FAG, INA ve SKF ilgili şirketlerin tescilli markalarıdır; bu site söz konusu şirketlerle bağlantılı değildir.</p>
+  </div>
+</footer>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/units.js"></script>
+<script src="/assets/tables.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/methods.js"></script>
+<script src="/assets/skf-tables.js"></script>
+<script src="/assets/core-skf.js"></script>
+<script src="/assets/methods-skf.js"></script>
+<script src="/assets/render.js"></script>
+<script src="/assets/app.js"></script>
+<script type="importmap">{ "imports": { "three": "/assets/vendor/three.module.min.js" } }</script>
+<script type="module" src="/assets/render3d.js"></script>
+</body>
+</html>
