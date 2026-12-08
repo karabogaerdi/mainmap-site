@@ -368,7 +368,11 @@
       site += row(esc(k), v ? esc(v.replace(/\s{2,}/g, " ")) : '<span class="r-mut">' + _t("girilmedi") + "</span>");
     });
     var keep = S.step, last = S.plan.steps.length - 1;
-    go(last, true); var svg = $("stage").outerHTML; go(keep, true);
+    go(last, true);
+    var fig = $("stage").cloneNode(true);
+    fig.removeAttribute("style"); fig.setAttribute("id", "rstage");
+    var svg = fig.outerHTML.replace(/id="(h[A-Z])"/g, 'id="r$1"').replace(/url\(#(h[A-Z])\)/g, "url(#r$1)");
+    go(keep, true);
     var steps = S.plan.steps.map(function (st, i) { return '<li><span class="r-n">' + (i + 1) + '.</span><div><b>' + esc(UC(st.t)) + "</b><p>" + QF(esc(UC(st.d))) + "</p></div></li>"; }).join("");
     var tools = S.plan.tools.map(function (t) { return "<li>" + _t(t) + "</li>"; }).join("");
     var warn = S.plan.warn.length ? sec("!", _t("Dikkat"), '<ul class="r-warn">' + S.plan.warn.map(function (w) { return "<li>" + QF(UC(w)) + "</li>"; }).join("") + "</ul>") : "";
