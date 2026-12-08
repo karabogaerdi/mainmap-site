@@ -16,9 +16,9 @@
 <script>
   (function () {
     var h = location.hash;
-    if (/^#(fag|skf)-p-\d+$/.test(h)) { location.replace("simulator.html" + h); return; }
+    if (/^#(fag|skf)-p-\d+$/.test(h)) { location.replace("/en/products/bearing-mounting-simulator/" + h); return; }
     try {
-      if (window.Capacitor && !sessionStorage.getItem("acilis")) { sessionStorage.setItem("acilis", "1"); location.replace("simulator.html"); return; }
+      if (window.Capacitor && !sessionStorage.getItem("acilis")) { sessionStorage.setItem("acilis", "1"); location.replace("/en/products/bearing-mounting-simulator/"); return; }
       sessionStorage.setItem("acilis", "1");
     } catch (e) {}
   })();
@@ -28,6 +28,14 @@
 <link rel="alternate" hreflang="en" href="https://mainmapsolutions.com/en/">
 <link rel="alternate" hreflang="de" href="https://mainmapsolutions.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://mainmapsolutions.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MainMap Solutions">
+<meta property="og:title" content="MainMap Solutions · Bakım ve onarım çözümleri">
+<meta property="og:description" content="MainMap Solutions, bakım ve onarım ekipleri için üretici kaynaklı veriye dayanan dijital çözümler geliştirir: Rulman Montaj Simülatörü ve MainMap Atlas.">
+<meta property="og:url" content="https://mainmapsolutions.com/en/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://mainmapsolutions.com/assets/icons/icon-512.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "MainMap Solutions", "alternateName": ["MainMap", "Maintenance Map"], "url": "https://mainmapsolutions.com/", "inLanguage": ["tr", "en", "de"]}, {"@context": "https://schema.org", "@type": "Organization", "name": "MainMap Solutions", "alternateName": "MainMap", "url": "https://mainmapsolutions.com/", "logo": "https://mainmapsolutions.com/assets/icons/icon-512.png", "founder": {"@type": "Person", "name": "Erdi Karaboğa"}, "sameAs": ["https://github.com/karabogaerdi"]}]</script>
 </head>
 <body class="home">
 <header class="site-head">
