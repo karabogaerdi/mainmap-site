@@ -35,7 +35,7 @@
 @media (max-width: 420px) { .headr .langsw { display: none; } .mark .wordmark { font-size: 17px; } }
 
 .site-foot3 { background: var(--panel); border-top: 1px solid var(--line); padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
-.site-foot3 .in { max-width: 1320px; margin: 0 auto; padding: 48px 20px 28px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.site-foot3 .in { max-width: 1320px; margin: 0 auto; padding: 48px 20px 28px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 28px 40px; }
 .site-foot3 .fbrand p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 40ch; margin: 14px 0 0; }
 .site-foot3 .mark { color: var(--ink); }
 .site-foot3 nav { display: flex; flex-direction: column; gap: 6px; }
@@ -364,3 +364,4 @@ table.vt th:not(:first-child) { color: var(--muted); font-weight: 600; }
 .pg-pillar .pl-cta { margin-top: 28px; }
 .docmain .pghead h1 { font: 600 34px/1.15 var(--font-display); margin: 0 0 10px; letter-spacing: -.005em; }
 @media (max-width: 720px) { .docmain .pghead h1 { font-size: 28px; } }
+.site-foot3 a[href^="mailto:"] { overflow-wrap: anywhere; }
